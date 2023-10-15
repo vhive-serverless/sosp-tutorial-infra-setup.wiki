@@ -3,16 +3,10 @@
 ## Log into the node
 
 ```bash
-ssh -L 9411:127.0.0.1:9411 guest@<node_IP>
+ssh -L 9411:127.0.0.1:9411 -p <port> vhive@<node_IP>
 ```
 
-Password is `guest`
-
-```bash
-ssh -L 9411:127.0.0.1:9411 vhive@<VM_IP>
-```
-
-Password is `vhive-sosp`
+Password is `vhive-sosp`, node and port are in the spreadsheet.
 
 ## Start the vHive server
 
