@@ -2,7 +2,7 @@
 
 ## 1. Introduction
 
-This program extends [`EasyOpenyurt`](https://github.com/flyinghorse0510/easy_openyurt) to automate the set up process of an `OpenYurt` cluster. 
+This page introduces how to setup and deploy serverless functions to cloud-edge devices. 
 
 It support setting up a Kubernetes cluster using kubeadm and then deploy `OpenYurt` and Knative on it. It is compatible with vHive stock-only mode.
 
