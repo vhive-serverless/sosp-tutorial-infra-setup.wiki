@@ -6,4 +6,4 @@
 # Demo
 ### [Workflow programming with Airflow atop Knative](./Airflow-with-Knative-Support)
 
-### [Serverless functions atop of cloud-edge deployments](./OpenYurt-with-Knative-Support)
+### [Serverless functions atop of cloud-edge deployments](./Serverless-fcuntions-atop-of-cloud-edge-deployments)
