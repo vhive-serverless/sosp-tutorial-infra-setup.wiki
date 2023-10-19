@@ -13,33 +13,20 @@ It support setting up a Kubernetes cluster using kubeadm and then deploy `OpenYu
 2. Ensure that SSH authentication is possible from local device to all nodes.
  
 
-**Components:**
-
-|      Files      | Purpose  |
-| :----------: | :---: |
-| main.go | script entry point |
-| `conf.json` | json files that stores cluster's configuration |
-| node | executing commands on remote nodes through ssh |
-| configs | node runtime configurations |
-
 **Description**
 
 1. Prepare system environment for all nodes, installing kubeadm, kubectl, dependencies, etc.
-2. On master node, init the cluster using `kubeadm init` and in each worker node, join the initialized cluster.
-3. On top of the created cluster, init `openyurt` cluster both on master nodes and worker nodes, then expand to all worker nodes from master nodes.
-4. (Optional) Deploy Knative (vHive stock-only mode compatible)
+2. Clone the vHive repo, swithc to the specific branch
+3. Setup the demo envrionment using openyurt_deployer
+4. Deploy functions to cloud or edge
 
-## 3. Usage
-```bash
-./openyurt_deployer deploy # deploy openyurt on the cluster 
-```
-```bash
-./openyurt_deployer clean # clean the openyurt cluster and restore it to initial state 
-```
 
-### 3.1 Preparations 
+
+## 3 Preparations 
 1. Prepare a cluster with at least two nodes.
-2. Change the contents in `conf.json` to following format:
+2. git clone https://github.com/vhive-serverless/vHive.git && git checkout origin/easy_oy
+3. cd vHive/scripts/openyurt_deployer && go build .
+4. Change the contents in `conf.json` to following format:
 ```plaintext
 {
   "master": "user@master",
@@ -53,12 +40,9 @@ It support setting up a Kubernetes cluster using kubeadm and then deploy `OpenYu
   }
 }
 ```
-
-### 3.2 Run Script
-
+## 4. Setup
 ```bash
-go build .
-./openyurt_deployer deploy
+./openyurt_deployer deploy # deploy openyurt on the cluster 
 ```
 If it gives out error like: 
 ```
@@ -73,10 +57,7 @@ For example:
 eval `ssh-agent -s` && ssh-add ~/.ssh/id_rsa
 ```
 And try again
-
-
-## 4. Demo: Create `NodePool` And Deploy service on it
-**Referenced from [`OpenYurt`](https://openyurt.io/docs/user-manuals/workload/node-pool-management)*
+## 5. Demo: Create `NodePool` And Deploy service on it
 
 The demo would deploy a helloworld function to cloud node pool or edge node pool
 
@@ -104,7 +85,7 @@ Or delete the services deployed on nodepool by:
 ```
 
 
-### 4.1 Invoke the Services (Optional)
+## 6. Invoke the Services (Optional)
 You can try to invoke the services created by `demo-c` or `demo-e` on master node.
 First, ssh to master node, following commands should all be executed on master node.
 ```
