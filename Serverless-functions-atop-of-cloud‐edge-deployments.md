@@ -1,29 +1,17 @@
-## Introduction
+# Quickstart Guide
 
 This page introduces how to setup and deploy serverless functions to cloud-edge devices. 
 
 It support setting up a Kubernetes cluster using kubeadm and then deploy `OpenYurt` and Knative on it. It is compatible with vHive stock-only mode.
 
-## Brief overview
 
-**Prerequisite of nodes:**
+
+## Prerequisite
 1. The scripts has been tested on [cloud-lab](https://www.cloudlab.us/), suggested profile is: [`openyurt-demo`](https://www.cloudlab.us/p/ntu-cloud/openyurt-demo), with one master node, one cloud worker node and one edge worker node
 2. Ensure that SSH authentication is possible from local device to all nodes.
- 
-
-**Description**
-
-1. Prepare system environment for all nodes, clone the vHive repo, switch to the specific branch
-2. Setup the demo envrionment using openyurt_deployer
-3. Deploy functions to cloud or edge
-
-
-
-## Preparations 
-1. Prepare a cluster with at least two nodes.
-2. git clone https://github.com/vhive-serverless/vHive.git && git checkout origin/easy_oy
-3. cd vHive/scripts/openyurt_deployer && go build .
-4. Change the contents in `conf.json` to following format:
+3. git clone https://github.com/vhive-serverless/vHive.git && git checkout origin/easy_oy
+4. cd vHive/scripts/openyurt_deployer && go build .
+5. Change the contents in `conf.json` to following format:
 ```plaintext
 {
   "master": "{user}@{master-node-ip}",
@@ -37,7 +25,7 @@ It support setting up a Kubernetes cluster using kubeadm and then deploy `OpenYu
   }
 }
 ```
-## Setup
+## Setup Infrastructure
 ```bash
 ./openyurt_deployer deploy # deploy openyurt on the cluster 
 ```
@@ -54,7 +42,7 @@ For example:
 eval `ssh-agent -s` && ssh-add ~/.ssh/id_rsa
 ```
 And try again
-## Demo
+## Example Deployment
 ### Deploy functions on cloud or edge nodes
 The demo would deploy a helloworld function to cloud node pool or edge node pool
 
