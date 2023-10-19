@@ -25,6 +25,7 @@ Containerd will be used for infrastructure containers.
 
 ```bash
 sudo screen -dmS containerd containerd; sleep 5;
+sudo screen -r containerd # check the daemon's logs
 ```
 
 ### Start firecracker
@@ -33,6 +34,7 @@ Firecracker-containerd will be used for function containers.
 
 ```bash
 sudo PATH=$PATH screen -dmS firecracker /usr/local/bin/firecracker-containerd --config /etc/firecracker-containerd/config.toml; sleep 5;
+sudo screen -r firecracker-containerd # check the daemon's logs
 ```
 
 ### Run vHive-CRI
@@ -41,6 +43,11 @@ vHive CRI will be used for redirecting CRI requests to correct containerd instan
 
 ```bash
 sudo screen -dmS vhive ./vhive; sleep 5;
+sudo screen -r vhive # check the daemon's logs
+```
+
+Check that all three daemons are running:
+```
 sudo screen -ls # check that containerd, firecracker-containerd and vhive are running
 ```
 Sample output:
