@@ -1,5 +1,3 @@
-# Serverless functions atop of cloud-edge deployments
-
 ## 1. Introduction
 
 This page introduces how to setup and deploy serverless functions to cloud-edge devices. 
