@@ -9,8 +9,8 @@ It support setting up a Kubernetes cluster using kubeadm and then deploy `OpenYu
 ## Prerequisite
 1. The scripts has been tested on [cloud-lab](https://www.cloudlab.us/), suggested profile is: [`openyurt-demo`](https://www.cloudlab.us/p/ntu-cloud/openyurt-demo), with one master node, one cloud worker node and one edge worker node
 2. Ensure that SSH authentication is possible from local device to all nodes.
-3. git clone https://github.com/vhive-serverless/vHive.git && git checkout origin/easy_oy
-4. cd vHive/scripts/openyurt_deployer && go build .
+3. `git clone https://github.com/vhive-serverless/vHive.git && git checkout origin/easy_oy`
+4. `cd vHive/scripts/openyurt_deployer && go build .`
 5. Change the contents in `conf.json` to following format:
 ```plaintext
 {
