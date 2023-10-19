@@ -6,7 +6,7 @@
 ssh -L 9411:127.0.0.1:9411 -p <port> vhive@<node_IP>
 ```
 
-Password is `vhive-sosp`, node and port are in the spreadsheet.
+Password is `vhive-sosp`, node and port can be retrieved from this site: https://vhive-serverless.github.io/sosp-tutorial-infra-setup/.
 
 ## Start the vHive server
 
