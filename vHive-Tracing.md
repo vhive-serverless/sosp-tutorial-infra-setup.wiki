@@ -43,6 +43,9 @@ vHive CRI will be used for redirecting CRI requests to correct containerd instan
 sudo screen -dmS vhive ./vhive; sleep 5;
 sudo screen -ls # check that containerd, firecracker-containerd and vhive are running
 ```
+Sample output:
+![image](https://github.com/vhive-serverless/sosp-tutorial-infra-setup/assets/15651770/1fbd9ae7-f855-40f7-8761-80a55358c63a)
+
 
 ### Create knative-on-kubernetes cluster
 
