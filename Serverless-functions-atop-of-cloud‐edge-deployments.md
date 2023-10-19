@@ -2,7 +2,7 @@
 
 This page introduces how to setup and deploy serverless functions to cloud-edge devices. 
 
-It support setting up a Kubernetes cluster using kubeadm and then deploy `OpenYurt` and Knative on it. It is compatible with vHive stock-only mode.
+It supports setting up a Kubernetes cluster using kubeadm and then deploy `OpenYurt` and Knative on it. It is compatible with vHive stock-only mode.
 
 
 
