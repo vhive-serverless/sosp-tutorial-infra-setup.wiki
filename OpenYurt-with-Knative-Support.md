@@ -15,10 +15,9 @@ It support setting up a Kubernetes cluster using kubeadm and then deploy `OpenYu
 
 **Description**
 
-1. Prepare system environment for all nodes, installing kubeadm, kubectl, dependencies, etc.
-2. Clone the vHive repo, swithc to the specific branch
-3. Setup the demo envrionment using openyurt_deployer
-4. Deploy functions to cloud or edge
+1. Prepare system environment for all nodes, clone the vHive repo, swithc to the specific branch
+2. Setup the demo envrionment using openyurt_deployer
+3. Deploy functions to cloud or edge
 
 
 
