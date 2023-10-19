@@ -57,7 +57,7 @@ or:
 where `demo-c` would deploy the service to the cloud node pool and `demo-e` would deploy the service to the edge node pool.
 
 The demo code will also show information about node pool after deployment.
-The name for `demo-c` would be `helloworld-cloud`, while the name for `demo-e` would be `helloworld-edge`
+The deployment name for `demo-c` would be `helloworld-cloud`, while the name for `demo-e` would be `helloworld-edge`
 It will also show the services' `URL` so you can try to invoke it on the master node.
 
 You can check the nodepool information simply by:
