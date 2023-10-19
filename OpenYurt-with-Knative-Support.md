@@ -84,7 +84,7 @@ Or delete the services deployed on nodepool by:
 ```
 
 
-## 6. Invoke the Services (Optional)
+## 6. Invoke the Services
 You can try to invoke the services created by `demo-c` or `demo-e` on master node.
 First, ssh to master node, following commands should all be executed on master node.
 ```
