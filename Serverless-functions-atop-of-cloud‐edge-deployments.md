@@ -25,7 +25,7 @@ It support setting up a Kubernetes cluster using kubeadm and then deploy `OpenYu
   }
 }
 ```
-## Setup Infrastructure
+## Infrastructure Setup
 ```bash
 ./openyurt_deployer deploy # deploy openyurt on the cluster 
 ```
