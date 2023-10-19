@@ -1,10 +1,10 @@
-## 1. Introduction
+## Introduction
 
 This page introduces how to setup and deploy serverless functions to cloud-edge devices. 
 
 It support setting up a Kubernetes cluster using kubeadm and then deploy `OpenYurt` and Knative on it. It is compatible with vHive stock-only mode.
 
-## 2. Brief overview
+## Brief overview
 
 **Prerequisite of nodes:**
 1. The scripts has been tested on [cloud-lab](https://www.cloudlab.us/), suggested profile is: [`openyurt-demo`](https://www.cloudlab.us/p/ntu-cloud/openyurt-demo), with one master node, one cloud worker node and one edge worker node
@@ -13,31 +13,31 @@ It support setting up a Kubernetes cluster using kubeadm and then deploy `OpenYu
 
 **Description**
 
-1. Prepare system environment for all nodes, clone the vHive repo, swithc to the specific branch
+1. Prepare system environment for all nodes, clone the vHive repo, switch to the specific branch
 2. Setup the demo envrionment using openyurt_deployer
 3. Deploy functions to cloud or edge
 
 
 
-## 3 Preparations 
+## Preparations 
 1. Prepare a cluster with at least two nodes.
 2. git clone https://github.com/vhive-serverless/vHive.git && git checkout origin/easy_oy
 3. cd vHive/scripts/openyurt_deployer && go build .
 4. Change the contents in `conf.json` to following format:
 ```plaintext
 {
-  "master": "user@master",
+  "master": "{user}@{master-node-ip}",
   "workers": {
     "cloud": [
-      "user@cloud-0"
+      "{user}@{cloud-node-ip}"
     ],
     "edge": [
-      "user@edge-0"
+      "{user}@{edge-node-ip}"
     ]
   }
 }
 ```
-## 4. Setup
+## Setup
 ```bash
 ./openyurt_deployer deploy # deploy openyurt on the cluster 
 ```
@@ -54,8 +54,8 @@ For example:
 eval `ssh-agent -s` && ssh-add ~/.ssh/id_rsa
 ```
 And try again
-## 5. Demo: Create `NodePool` And Deploy service on it
-
+## Demo
+### Deploy functions on cloud or edge nodes
 The demo would deploy a helloworld function to cloud node pool or edge node pool
 
 Deploy the demo:
@@ -82,7 +82,7 @@ Or delete the services deployed on nodepool by:
 ```
 
 
-## 6. Invoke the Services
+### Invoke the Services
 You can try to invoke the services created by `demo-c` or `demo-e` on master node.
 First, ssh to master node, following commands should all be executed on master node.
 ```
