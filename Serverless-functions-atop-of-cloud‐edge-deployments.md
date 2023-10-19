@@ -1,4 +1,4 @@
-# Quick set-up `OpenYurt`
+# Serverless functions atop of cloud-edge deployments
 
 ## 1. Introduction
 
