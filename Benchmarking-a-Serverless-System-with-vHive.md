@@ -68,7 +68,7 @@ Firecracker-containerd will be used for function containers.
 
 ```bash
 sudo PATH=$PATH screen -dmS firecracker /usr/local/bin/firecracker-containerd --config /etc/firecracker-containerd/config.toml; sleep 5;
-sudo screen -r firecracker-containerd # check the daemon's logs
+sudo screen -r firecracker # check the daemon's logs
 ```
 
 ### Run vHive-CRI
