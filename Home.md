@@ -1,5 +1,5 @@
 # Hands-on
-### [vHive & Zipkin: Instrumenting & benchmarking a serverless system](./vHive-Tracing)
+### [Benchmarking a Serverless System with vHive](./vHive-Tracing)
 
 ### [In-Vitro: Cluster-level performance analysis with a production trace](./InVitro)
 ---
