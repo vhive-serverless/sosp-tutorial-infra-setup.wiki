@@ -64,6 +64,11 @@ You can check the nodepool information simply by:
 ```
 ./openyurt_deployer demo-print
 ```
+Or:
+```
+kubectl get np
+```
+
 Or delete the services deployed on nodepool by:
 ```
 ./openyurt_deployer demo-clear
