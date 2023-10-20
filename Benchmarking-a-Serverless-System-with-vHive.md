@@ -38,7 +38,7 @@ tmux list-sessions                              # lists all created sessions
 ssh -L 9411:127.0.0.1:9411 -p <port> vhive@<node_IP>
 ```
 
-Password is `vhive-sosp`, node and port can be retrieved from this site: https://vhive-serverless.github.io/sosp-tutorial-infra-setup/.
+Password will be given during the session, node and port can be retrieved from this site: https://vhive-serverless.github.io/sosp-tutorial-infra-setup/.
 
 It is recommended to use `tmux` for remote session to make it easier in case you need assistance or there are problems with the connection.
 
