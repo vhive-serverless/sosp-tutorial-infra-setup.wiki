@@ -11,7 +11,7 @@ To set up software infrastructure, clone this Airflow repository and run command
 [setup_infrastructure.sh](../scripts/setup_infrastructure.sh) will setup Knative using vHive framework. For those who already have a working cluster can skip this script.
 
 ```bash
-git clone --branch knative-worker https://github.com/vhive-serverless/airflow.git
+git clone https://github.com/vhive-serverless/airflow.git
 ./airflow/scripts/setup_infrastructure.sh
 ```
 
