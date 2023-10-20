@@ -15,6 +15,8 @@ screen -S <screen_name>             # creates and attaches to terminalwith <scre
 screen -dmS <screen_name> <command> # creates new terminal with <screen_name> and runs <command> in the background (without attaching to it)
 screen -r <screen_name>             # attach to terminal with the name <screen_name>
 screen -ls                          # lists all created terminals
+
+# ctrl+a d to detach from a screen session
 ```
 
 **Note:** In the tutorial screen is commonly used with `sudo` rights. In that case, any manipulation with these terminals needs to be done with preceding `sudo` (e.g. use `sudo screen -ls` to list all the terminal sessions created by `sudo screen -dmS ...`)
@@ -30,6 +32,8 @@ tmux new-session -s <session_name>              # creates and attaches to a sess
 tmux new-session -s <session_name> -d <command> # creates new session with <session_name> and runs <command> in the background (without attaching to it)
 tmux attach -t <session_name>                   # attach to terminal with the name <session_name>
 tmux list-sessions                              # lists all created sessions
+
+# ctrl+b d to detach from a tmux session
 ```
 
 ## Log into the node
