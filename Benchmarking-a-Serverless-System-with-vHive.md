@@ -257,7 +257,7 @@ kn service list
 kn service delete --all
 ```
 
-### Deploy the second video analytics example
+### Deploy the second video analytics example (optional)
 
 This time the workflow is almost the same as in previous one, but the decoder sends not one frame to recognition but six of them.
 
@@ -271,7 +271,7 @@ Check that the services are running:
 kn service list
 ```
 
-### Invoke the second video analytics example
+### Invoke the second video analytics example (optional)
 
 ```bash
 ~/vSwarm/tools/test-client/test-client -addr <HOSTNAME>:80
