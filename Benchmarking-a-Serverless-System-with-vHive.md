@@ -63,8 +63,12 @@ Containerd will be used for infrastructure containers.
 
 ```bash
 sudo screen -dmS containerd containerd; sleep 5;
+```
+```
 sudo screen -r containerd # check the daemon's logs
 ```
+
+> The following error is ok: `failed to load cni during init, please check CRI plugin status`
 
 ### Start firecracker
 
@@ -72,6 +76,8 @@ Firecracker-containerd will be used for function containers.
 
 ```bash
 sudo PATH=$PATH screen -dmS firecracker /usr/local/bin/firecracker-containerd --config /etc/firecracker-containerd/config.toml; sleep 5;
+```
+```
 sudo screen -r firecracker # check the daemon's logs
 ```
 
@@ -81,6 +87,8 @@ vHive CRI will be used for redirecting CRI requests to correct containerd instan
 
 ```bash
 sudo screen -dmS vhive ./vhive; sleep 5;
+```
+```
 sudo screen -r vhive # check the daemon's logs
 ```
 
@@ -92,7 +100,7 @@ Sample output:
 ![image](https://github.com/vhive-serverless/sosp-tutorial-infra-setup/assets/15651770/1fbd9ae7-f855-40f7-8761-80a55358c63a)
 
 
-### Create knative-on-kubernetes cluster
+### Create a Knative cluster
 
 Create the k8s cluster with single node and install knative on top of it.
 
@@ -134,7 +142,7 @@ The resulting services should contain single service named helloworld-0. Invoke 
 
 It can be that you don't get the same amount of issued and completed requests. This is due to time outs when having cold starts. In this case rerun the invoker.
 
-### Multi function example
+### Multi-function example
 
 These commands will deploy several functions (3 hello worlds and 1 AES encryption) and invoke all them with total of 4 requests per second for 10 seconds. It will reuse the already deployed hello world function from previous section.
 
