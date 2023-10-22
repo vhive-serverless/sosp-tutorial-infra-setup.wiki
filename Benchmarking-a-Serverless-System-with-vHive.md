@@ -189,7 +189,7 @@ kn service list # see the deployed services
 ./setup_tool setup_node stock-only
 sudo screen -dmS containerd containerd; sleep 5;
 ./setup_tool create_one_node_cluster stock-only
-./setup_tool setup_zipkin
+./setup_tool setup_zipkin; sleep 5;
 screen -dmS zipkin istioctl dashboard zipkin
 ```
 
