@@ -251,6 +251,14 @@ kn service list
 
 `HOSTNAME` here is URL of streaming service got from previous command without `http://` prefix.
 
+### Look at Zipkin trace of the execution
+
+In the result of the invocation, Zipkin recorded trace of all calls in the application. You can see it in Zipkin UI.
+
+Zipkin UI is available in browser on `localhost:9411`. In case it is unavailable, please make sure that your ssh login command looked like this: `ssh -p <port> vhive@<node> -L 9411:127.0.0.1:9411`.
+
+At Zipkin UI, construct the query: red button with plus sign, choose `serviceName`, search for `activator-service`. Run the query. To look at visualization, click `show` on the right side of the resulting entry. This will show call to every component (activator, streaming, decoder and regognition).
+
 ### Clean up the video analytics example
 
 ```bash
