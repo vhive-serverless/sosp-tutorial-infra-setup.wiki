@@ -1,22 +1,23 @@
-# SAMPLER - TRACE PREPROCESSING
-```
--t    path to the trace
--o    preprocessed trace output
--s    start time
--dur  duration
-```
-```python3 -m sampler preprocess -t data/azure/ -o out/ -s 00:00:00 -dur 5```
+## **InVitro Workflow**
 
-# SAMPLER - TRACE SAMPLING
+### 1. Profile Functions
+```bash
+cd ~/vSwarm/tools/profiler
+python3 main.py profile -config config.simple.json
+cat profile.json  # View results
 ```
--t    source trace
--o    output path
--min  min sample size
--st   number of function in sample size during sampling
--max  maximum sample size
--tr   number of trials for each sample size
-```
-```python3 -m sampler sample -t out -o final -min 10 -st 10 -max 50 -tr 5```
 
-# LOAD GENERATOR
-```go run cmd/loader.go --config cmd/config.json --verbosity trace```
+### 2. Map Azure Traces
+```bash
+cd ~/invitro/tools/mapper
+python3 mapper.py \
+  -t ../data/traces/example \
+  -p ~/vSwarm/tools/profiler/profile.json
+cat mapper_output.json
+```
+
+### 3. Replay Trace
+```bash
+cd ~/invitro
+go run cmd/loader.go --config cmd/config_knative_trace.json
+```
