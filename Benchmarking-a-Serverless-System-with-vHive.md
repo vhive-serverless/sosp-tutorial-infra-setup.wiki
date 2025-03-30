@@ -39,7 +39,7 @@ tmux list-sessions                              # lists all created sessions
 ## Log into the node
 
 ```bash
-ssh -L 9411:127.0.0.1:9411 -p <port> vhive@<node_IP>
+ssh -p <port> vhive@<node_IP>
 ```
 
 Password will be given during the session, node and port can be retrieved from this site: https://vhive-serverless.github.io/sosp-tutorial-infra-setup/.
@@ -52,7 +52,7 @@ It is recommended to use `tmux` for remote session to make it easier in case you
 
 ```bash
 cd ~/vhive/
-./setup_tool setup_node firecracker
+./setup_tool setup_node stock-only
 ```
 
 **Note**: this step might result in errors in `device-mapper`, but it is safe to ignore them.
@@ -70,42 +70,13 @@ sudo screen -r containerd # check the daemon's logs
 
 > The following error is ok: `failed to load cni during init, please check CRI plugin status`
 
-### Start firecracker
-
-Firecracker-containerd will be used for function containers.
-
-```bash
-sudo PATH=$PATH screen -dmS firecracker /usr/local/bin/firecracker-containerd --config /etc/firecracker-containerd/config.toml; sleep 5;
-```
-```
-sudo screen -r firecracker # check the daemon's logs
-```
-
-### Run vHive-CRI
-
-vHive CRI will be used for redirecting CRI requests to correct containerd instance (infrastructure will go through containerd, functions will go through firecracker-containerd).
-
-```bash
-sudo screen -dmS vhive ./vhive; sleep 5;
-```
-```
-sudo screen -r vhive # check the daemon's logs
-```
-
-Check that all three daemons are running:
-```
-sudo screen -ls # check that containerd, firecracker-containerd and vhive are running
-```
-Sample output:
-![image](https://github.com/vhive-serverless/sosp-tutorial-infra-setup/assets/15651770/1fbd9ae7-f855-40f7-8761-80a55358c63a)
-
 
 ### Create a Knative cluster
 
 Create the k8s cluster with single node and install knative on top of it.
 
 ```bash
-./setup_tool create_one_node_cluster firecracker
+./setup_tool create_one_node_cluster stock-only
 ```
 
 ### Check that the cluster is running
@@ -130,56 +101,17 @@ After some time cluster should create all pods. The correct final result should 
 This command will deploy a single function (hello world).
 
 ```bash
-./examples/deployer/deployer -jsonFile ~/singleFunction.json -endpointsFile ~/singleEndpoint.json
+~/vSwarm/tools/deployer/deployer -jsonFile ~/singleFunction.json -endpointsFile ~/singleEndpoint.json -funcPath ./configs/knative_workloads
 kn service list # see the deployed service
 ```
 
 The resulting services should contain single service named helloworld-0. Invoke this function for 10 seconds with 1 request per second:
 
 ```bash
-./examples/invoker/invoker -rps 1 -time 10 -endpointsFile ~/singleEndpoint.json -latf singleFunction
+~/vSwarm/tools/invoker/invoker -rps 1 -time 10 -endpointsFile ~/singleEndpoint.json -latf singleFunction
 ```
 
 It can be that you don't get the same amount of issued and completed requests. This is due to time outs when having cold starts. In this case rerun the invoker.
-
-### Multi-function example
-
-These commands will deploy several functions (3 hello worlds and 1 AES encryption) and invoke all them with total of 4 requests per second for 10 seconds. It will reuse the already deployed hello world function from previous section.
-
-```bash
-./examples/deployer/deployer -jsonFile ~/twoFunctions.json -endpointsFile ~/multipleEndpoints.json
-kn service list # see the deployed services
-./examples/invoker/invoker -rps 4 -time 10 -endpointsFile ~/multipleEndpoints.json -latf multipleFunctions
-```
-
-The service list should show four services, helloworld-0, helloworld-1, helloworld-2 and payes-0.
-
-## Snapshotting example
-
-### Enable snapshotting
-
-Snapshots will change the cold start behavior: new VMs will be brought up from snapshots instead of being created from image.
-
-```bash
-export GITHUB_VHIVE_ARGS=”[-snapshots]”
-./setup_tool start_onenode_vhive_cluster firecracker
-```
-
-### Redeploy and invoke multi function example
-
-```bash
-./examples/deployer/deployer -jsonFile ~/twoFunctions.json -endpointsFile ~/multipleEndpoints.json
-kn service list # see the deployed services
-./examples/invoker/invoker -rps 4 -time 10 -endpointsFile ~/multipleEndpoints.json -latf multipleFunctionsSnapshots
-```
-
-## Clean up
-
-```bash
-~/vhive/scripts/github_runner/clean_cri_runner.sh
-```
-
-**Note**: this step might result in errors in `device-mapper` and `stargz-snapshotter`, but it is safe to ignore them.
 
 ## Zipkin tracing example
 
